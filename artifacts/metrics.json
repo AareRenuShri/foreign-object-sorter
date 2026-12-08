@@ -1,0 +1,131 @@
+{
+  "known_val_detection": {
+    "fp32": {
+      "tp": 219,
+      "fp": 26,
+      "fn": 65,
+      "total_gt": 284,
+      "precision": 0.8939,
+      "recall": 0.7711,
+      "f1": 0.828,
+      "miss_rate": 0.2289
+    },
+    "int8": {
+      "tp": 221,
+      "fp": 26,
+      "fn": 63,
+      "total_gt": 284,
+      "precision": 0.8947,
+      "recall": 0.7782,
+      "f1": 0.8324,
+      "miss_rate": 0.2218
+    }
+  },
+  "latency": {
+    "detector_fp32": {
+      "detector_mean_ms": 0.813,
+      "detector_p95_ms": 0.864,
+      "anomaly_mean_ms": 0.0,
+      "total_mean_ms": 0.813,
+      "fps": 1229.3
+    },
+    "detector_int8": {
+      "detector_mean_ms": 0.398,
+      "detector_p95_ms": 0.416,
+      "anomaly_mean_ms": 0.0,
+      "total_mean_ms": 0.398,
+      "fps": 2510.5
+    },
+    "hybrid_int8": {
+      "detector_mean_ms": 0.415,
+      "detector_p95_ms": 0.428,
+      "anomaly_mean_ms": 1.861,
+      "total_mean_ms": 2.277,
+      "fps": 439.3
+    }
+  },
+  "unseen_experiment": {
+    "supervised_only": {
+      "tp": 126,
+      "fp": 16,
+      "fn": 115,
+      "total_gt": 241,
+      "precision": 0.8873,
+      "recall": 0.5228,
+      "f1": 0.658,
+      "miss_rate": 0.4772
+    },
+    "supervised_plus_anomaly": {
+      "tp": 143,
+      "fp": 36,
+      "fn": 98,
+      "total_gt": 241,
+      "precision": 0.7989,
+      "recall": 0.5934,
+      "f1": 0.681,
+      "miss_rate": 0.4066
+    }
+  },
+  "e2e_stress_tests": [
+    {
+      "mode": "normal",
+      "belt_speed_mps": 0.45,
+      "estimated_speed_mps": 0.444,
+      "gt_objects": 14,
+      "ejected_hits": 12,
+      "ejection_hit_rate": 0.8571,
+      "false_ejections": 3,
+      "mean_timing_error_ms": 16.81
+    },
+    {
+      "mode": "low_light",
+      "belt_speed_mps": 0.45,
+      "estimated_speed_mps": 0.412,
+      "gt_objects": 14,
+      "ejected_hits": 13,
+      "ejection_hit_rate": 0.9286,
+      "false_ejections": 1,
+      "mean_timing_error_ms": 25.61
+    },
+    {
+      "mode": "high_glare",
+      "belt_speed_mps": 0.45,
+      "estimated_speed_mps": 0.423,
+      "gt_objects": 14,
+      "ejected_hits": 9,
+      "ejection_hit_rate": 0.6429,
+      "false_ejections": 4,
+      "mean_timing_error_ms": 32.93
+    },
+    {
+      "mode": "high_speed",
+      "belt_speed_mps": 0.72,
+      "estimated_speed_mps": 0.67,
+      "gt_objects": 14,
+      "ejected_hits": 13,
+      "ejection_hit_rate": 0.9286,
+      "false_ejections": 0,
+      "mean_timing_error_ms": 8.99
+    },
+    {
+      "mode": "overlapping",
+      "belt_speed_mps": 0.45,
+      "estimated_speed_mps": 0.438,
+      "gt_objects": 44,
+      "ejected_hits": 33,
+      "ejection_hit_rate": 0.75,
+      "false_ejections": 1,
+      "mean_timing_error_ms": 19.79
+    },
+    {
+      "mode": "unseen_mixed",
+      "belt_speed_mps": 0.45,
+      "estimated_speed_mps": 0.436,
+      "gt_objects": 14,
+      "ejected_hits": 13,
+      "ejection_hit_rate": 0.9286,
+      "false_ejections": 21,
+      "mean_timing_error_ms": 20.69
+    }
+  ]
+}

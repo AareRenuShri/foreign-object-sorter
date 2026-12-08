@@ -1,0 +1,35 @@
+{
+  "camera": {
+    "frame_width": 320,
+    "frame_height": 192,
+    "fps": 30,
+    "fov_length_m": 0.40,
+    "fov_width_m": 0.24
+  },
+  "conveyor": {
+    "nominal_speed_mps": 0.45,
+    "nozzle_x_m": 0.56,
+    "ejection_window_m": 0.056,
+    "valve_actuation_delay_ms": 18.0,
+    "valve_pulse_duration_ms": 35.0
+  },
+  "detector": {
+    "input_size": 192,
+    "grid_size": 12,
+    "known_classes": ["wood_chip", "plastic", "paper", "metal"],
+    "unseen_classes": ["glove_scrap", "bolt", "rope", "rubber_seal"],
+    "conf_threshold": 0.48,
+    "nms_iou_threshold": 0.35
+  },
+  "anomaly": {
+    "patch_size": 32,
+    "stride": 16,
+    "threshold_percentile": 99.0
+  },
+  "tracker": {
+    "max_missed_frames": 8,
+    "iou_threshold": 0.15,
+    "max_centroid_dist_px": 60.0,
+    "min_hits_to_fire": 2
+  }
+}

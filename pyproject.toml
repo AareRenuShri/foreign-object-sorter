@@ -1,0 +1,9 @@
+[project]
+name = "foreign-object-sorter"
+version = "0.1.0"
+description = "Camera-guided edge AI foreign object sorter with ONNX INT8 detection, open-set anomaly detection, and latency-compensated air-jet timing."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
