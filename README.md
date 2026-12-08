@@ -151,11 +151,3 @@ pytest -v
 # 5. Run Raspberry Pi / edge loop on video or camera
 python -m src.pipeline.edge_runner --source artifacts/demo_sorter.mp4
 ```
-
----
-
-## 7. Resume Bullet Points
-
-- **Built an end-to-end Edge AI conveyor foreign-object sorter** combining an INT8-quantized depthwise-separable CNN (`0.40 ms` / `2,511 FPS` on 2 CPU threads, `108 KB`) with a gravel-only convolutional autoencoder (`+1.86 ms`) to flag both known debris and unseen contaminants, cutting unseen-object miss rate from **47.7% to 40.7%**.
-- **Engineered a motion-predicted multi-object tracker and latency-compensated solenoid timing controller** that estimates live belt speed (`0.444 m/s` vs `0.45 m/s` true) and compensates camera readout, inference, and `18 ms` valve actuation delays, achieving **85.7%–92.9% end-to-end ejection hit rate** (`9.0 ms` mean timing error at `0.72 m/s`).
-- **Designed full hardware-to-cloud deployment stack**: non-blocking `micros()` Arduino/ESP32 solenoid firmware, parametric 3D-printable nozzle/camera/chute CAD models, and a **.NET 8 C# `Microsoft.ML.OnnxRuntime`** edge host backed by automated `pytest` verification and stress-test logs.
